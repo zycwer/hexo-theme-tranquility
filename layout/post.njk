@@ -29,13 +29,17 @@
         {{ page.content }}
       </div>
     </div>
-    {% if theme.mermaid.enable %}
+    {# 仅当正文确实包含 mermaid 块时才加载脚本（mermaid.min.js 体积较大） #}
+    {% if theme.mermaid.enable and page.content and page.content.indexOf('class="mermaid"') >= 0 %}
       {# mermaid.url 可覆盖默认 CDN 拼接（完整本地路径或任意可达源，url_for 自动补子路径前缀） #}
       {% set mermaidUrl = theme.mermaid.url or vendorUrl(theme.cdn or 'https://registry.npmmirror.com', 'mermaid', theme.mermaid.version, 'dist/mermaid.min.js', '') %}
-      <script src='{{ url_for(mermaidUrl) | escape }}'
+      {# defer：不阻塞正文渲染；初始化延后到 DOMContentLoaded（defer 脚本先于该事件执行） #}
+      <script defer
+              src='{{ url_for(mermaidUrl) | escape }}'
               onerror="(function(){var d=document.createElement('div');d.className='vendor-fail';d.textContent='Mermaid 图表加载失败（脚本源不可达），可配置 mermaid.url 指向可达源或本地文件';document.querySelector('.post-content__body').appendChild(d)})()"></script>
       <script>
-        if (window.mermaid) {
+        document.addEventListener('DOMContentLoaded', function () {
+          if (!window.mermaid) return;
           mermaid.initialize({{ theme.mermaid.options | dump | replace('</', '<\\/') }});
           // 10.x+ 用 mermaid.run()，9.x 用 mermaid.init()，做兼容 fallback
           if (typeof mermaid.run === 'function') {
@@ -43,7 +47,7 @@
           } else if (typeof mermaid.init === 'function') {
             mermaid.init();
           }
-        }
+        });
       </script>
     {% endif %}
   </article>
@@ -62,7 +66,8 @@
 {% endblock body %}
 {% block script %}
   {# MathJax 仅在文章页按需加载：true 走默认 CDN；传字符串则以完整 URL 覆盖（本地路径或任意可达源） #}
-  {% if theme.mathjax %}
+  {# hasMath 会先剔除代码块，避免无公式文章因代码中的 $ 误加载体积较大的数学库 #}
+  {% if theme.mathjax and hasMath(page.content) %}
     {% if theme.mathjax is string %}
       {% set mathjaxUrl = theme.mathjax %}
     {% else %}

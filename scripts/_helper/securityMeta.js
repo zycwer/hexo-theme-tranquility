@@ -19,12 +19,21 @@ module.exports = hexo => {
       try { return new URL(url).origin; } catch (e) { return null; }
     }
 
-    // CDN（Mermaid / MathJax / DocSearch 等第三方库的 js/css/字体）
-    const cdnOrigin = origin(theme.cdn || 'https://registry.npmmirror.com');
-    if (cdnOrigin) {
-      script.add(cdnOrigin);
-      style.add(cdnOrigin);
-      font.add(cdnOrigin);
+    // CDN（Mermaid / MathJax / DocSearch / APlayer 等第三方库的 js/css/字体）
+    // 仅在实际启用相关功能时放宽，未使用 CDN 依赖的站点保持最小来源白名单
+    const usesCdn = Boolean(
+      (theme.mermaid && theme.mermaid.enable) ||
+      theme.mathjax ||
+      (theme.algolia && theme.algolia.enable) ||
+      (theme.music && theme.music.enable)
+    );
+    if (usesCdn) {
+      const cdnOrigin = origin(theme.cdn || 'https://registry.npmmirror.com');
+      if (cdnOrigin) {
+        script.add(cdnOrigin);
+        style.add(cdnOrigin);
+        font.add(cdnOrigin);
+      }
     }
 
     // 一言 API（客户端 fetch）

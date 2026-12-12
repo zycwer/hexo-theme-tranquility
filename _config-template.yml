@@ -34,6 +34,21 @@ announcement:
 
 mathjax: false # LaTeX 数学公式库：true 走默认 CDN（npmmirror）；也可填脚本完整 URL（本地路径或自选源）
 
+# 樱花飘落：全站装饰动画，不拦截交互；移动端自动减量
+sakura:
+  enable: false
+  density: 16 # 同屏花瓣数量
+
+# 音乐播放器：APlayer 迷你模式浮动于左下角（JS/CSS 走 CDN）
+# 切页时经 localStorage 记忆曲目与进度
+music:
+  enable: false
+  songs: # 歌单（name/artist/url/cover 必填，url 需可直链访问）
+    - name: 歌曲名
+      artist: 歌手
+      url: https://example.com/song.mp3
+      cover: https://example.com/cover.jpg
+
 favicon: # 配置网页图标
   small: /images/favicon-16x16.png
   medium: /images/favicon-32x32.png

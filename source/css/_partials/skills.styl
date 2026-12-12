@@ -1,0 +1,109 @@
+@import '../_variables';
+
+/* ===== 技能展示（skills.enable 控制） ===== */
+.skills {
+  max-width: 900px;
+  margin: 100px auto;
+  // 屏幕安全边距：窄屏不贴边，兼容刘海屏/手势操作栏（env 安全区）
+  box-sizing: border-box;
+  padding-left: unquote('max(24px, env(safe-area-inset-left))');
+  padding-right: unquote('max(24px, env(safe-area-inset-right))');
+}
+
+.skills__title {
+  text-align: center;
+  font-size: 36px;
+  font-weight: bold;
+  font-family: sourceHanSerif;
+  margin-bottom: 30px;
+}
+
+.skills__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 34px 40px;
+}
+
+.skills__group-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--c-text-heading);
+  margin-bottom: 16px;
+}
+
+.skills__group-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skill-item__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: $font-size-small;
+  color: var(--c-text-soft);
+  margin-bottom: 6px;
+}
+
+// 技能名：允许在窄屏优雅折行（配合下方 pct 不压缩，两者不会挤在一起错位）
+.skill-item__name {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+// 百分比数值：固定不压缩、不折行，始终贴齐进度条右端
+.skill-item__pct {
+  flex: 0 0 auto;
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-item__bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--c-bg-muted);
+  overflow: hidden;
+}
+
+.skill-item__fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--c-accent-soft);
+  transition: width 400ms ease-out;
+}
+
+// 无 level 的技能：收纳为一行可换行标签，字号/配色与技能名一致，保持视觉统一
+.skill-item__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.skill-item__tag {
+  font-size: $font-size-small;
+  line-height: 1.6;
+  color: var(--c-text-soft);
+  background: var(--c-bg-muted);
+  border: 1px solid var(--c-border);
+  border-radius: 3px;
+  padding: 2px 10px;
+}
+
+@media screen and (max-width: 415px) {
+  .skills {
+    margin: 60px auto;
+  }
+
+  .skills__groups {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  // 窄屏单列下增加条目间距，保证呼吸感
+  .skills__group-body {
+    gap: 18px;
+  }
+}

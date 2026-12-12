@@ -25,12 +25,13 @@
 ```bash
 cd hexo
 npm install hexo-theme-tranquility
-npm uninstall hexo-generator-category hexo-generator-archive
+npm uninstall hexo-generator-category
+# the archive page needs hexo-generator-archive (shipped by hexo init) — keep it
 # root _config.yml: theme: tranquility
 hexo clean && hexo s
 ```
 
-> `hexo-generator-category` / `hexo-generator-archive` conflict with this theme's "Subpage" design and must be removed. Full steps (including the Git install option) in [Installation](#installation).
+> `hexo-generator-category` conflicts with this theme's "Subpage" design and must be removed. `hexo-generator-archive` powers `/archives/` and should be kept (run `npm install hexo-generator-archive` if missing). Full steps (including the Git install option) in [Installation](#installation).
 
 ## Demo Sites
 
@@ -69,7 +70,9 @@ hexo clean && hexo s
 
 ### Prerequisites
 
-[Node.js (>=16)](https://nodejs.org/), [Git](https://git-scm.com/), [Hexo](https://hexo.io/), and a working Hexo blog. New to Hexo? Start with the [Hexo docs](https://hexo.io/docs/).
+[Node.js (>=20.19)](https://nodejs.org/), [Git](https://git-scm.com/), [Hexo 8+](https://hexo.io/), and a working Hexo blog. New to Hexo? Start with the [Hexo docs](https://hexo.io/docs/).
+
+> The theme registers its own Nunjucks renderer (with relative `extends` / `include` resolution), so `hexo-renderer-nunjucks` is not required.
 
 ### Option A: npm (Recommended)
 
@@ -86,10 +89,11 @@ hexo clean && hexo s
     theme: tranquility
     ```
 
-3. Remove conflicting dependencies (they conflict with this theme's "Subpage" design; npm cannot uninstall them automatically):
+3. Remove the conflicting dependency (`hexo-generator-category` conflicts with this theme's "Subpage" design; npm cannot uninstall other packages automatically). Keep `hexo-generator-archive`, which powers the archive page:
 
     ```bash
-    npm uninstall hexo-generator-category hexo-generator-archive
+    npm uninstall hexo-generator-category
+    npm install hexo-generator-archive
     ```
 
 4. Theme configuration: create `_config.tranquility.yml` in your blog's root directory with **only the options you want to override** — the rest fall back to the in-package defaults (deep-merged by Hexo). See the [docs site](https://docs.qwrcb.top) or read the comments in `node_modules/hexo-theme-tranquility/_config.yml`.
@@ -107,12 +111,14 @@ For users who need to modify the source or track mainline.
 
 2. Set `theme: tranquility` (same as above).
 
-3. Remove conflicting dependencies and install the required ones:
+3. Remove the conflicting dependency and install the required ones:
 
     ```bash
-    npm uninstall hexo-generator-category hexo-generator-archive
-    npm install hexo-pagination moment opentype.js nunjucks hexo-renderer-nunjucks hexo-renderer-stylus
+    npm uninstall hexo-generator-category
+    npm install hexo-pagination hexo-renderer-stylus nunjucks opentype.js wawoff2 hexo-generator-archive
     ```
+
+    `hexo-generator-archive` powers `/archives/`; the rest are the theme's runtime dependencies (skip the archive generator if `hexo init` already installed it).
 
 4. Copy `themes/tranquility/_config-template.yml` to your blog's root directory and rename it to `_config.tranquility.yml`, then customize as needed.
 

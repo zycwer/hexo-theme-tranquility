@@ -120,12 +120,13 @@
     searchResult.innerHTML = ''
   }
 
-  // 预处理单篇文章：标题规整、正文剥离 HTML 标签并预生成小写副本
+  // 预处理单篇文章：标题规整、正文预生成小写副本
+  // 索引由构建阶段生成，已是解码后的纯文本，无需再处理 HTML
   function preprocess(post) {
     let postTitle = post.title && post.title.trim()
     postTitle = (postTitle && postTitle.length > 0) ? postTitle : 'Untitled'
 
-    const postContent = post.content.trim().replace(/<[^>]+>/g, '')
+    const postContent = post.content.trim()
 
     return {
       title: postTitle,

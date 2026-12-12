@@ -1,12 +1,20 @@
 // 中文字体子集提取：从主题配置文本中提取所需字符，用 opentype.js 生成精简字体
 // 输出格式由 zh_font.type 决定：woff2（默认，体积约为 woff 的 70%）/ woff / ttf
-const opentype = require('opentype.js');
-const wawoff2 = require('wawoff2');
+// opentype.js / wawoff2 体积较大且仅在开启 zh_font 时使用，故延迟到实际生成时加载，
+// 未启用自定义字体的站点构建启动更快
 const path = require('path');
 const fs = require('fs');
 const zlib = require('zlib');
 const crypto = require('crypto');
 const { Buffer } = require('node:buffer');
+
+let opentype;
+let wawoff2;
+
+function loadFontDeps() {
+  if (!opentype) opentype = require('opentype.js');
+  if (!wawoff2) wawoff2 = require('wawoff2');
+}
 
 // 生成字体的内容哈希（路由路径 → 8 位哈希），供资源指纹 filter 复用，
 // 保证替换 _font/ 源字体或子集字符集变化后，字体 URL 指纹随之变化
@@ -28,7 +36,7 @@ module.exports = function (hexo) {
 
     const sourceFolder = path.resolve(__dirname, '../../_font/');
     const text = getSubText(hexo);
-    hexo.log.info('Extract subfont:', text);
+    hexo.log.info('Extract subfont: %d unique characters', text.length);
 
     // generator 支持 Promise 返回；逐个 await 保证哈希登记与路由数据顺序确定
     const routes = [];
@@ -60,6 +68,7 @@ module.exports._hashes = fontHashes;
 
 async function compress(text, { source, name, style, type }, hexo) {
   try {
+    loadFontDeps();
     const notdefGlyph = new opentype.Glyph({ name: '.notdef', advanceWidth: 650, path: new opentype.Path() });
     let data = new Uint8Array(fs.readFileSync(source)).buffer;
     // woff2 源字体：先解压为 ttf 再交由 opentype.js 解析

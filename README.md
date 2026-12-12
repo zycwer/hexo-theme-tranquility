@@ -26,12 +26,13 @@
 ```bash
 cd hexo
 npm install hexo-theme-tranquility
-npm uninstall hexo-generator-category hexo-generator-archive
+npm uninstall hexo-generator-category
+# 归档页需要 hexo-generator-archive（hexo init 默认自带），请保留
 # 博客根目录 _config.yml：theme: tranquility
 hexo clean && hexo s
 ```
 
-> `hexo-generator-category` / `hexo-generator-archive` 与本主题「子页」设计冲突，必须移除。完整步骤（含 Git 安装方式）见[安装](#安装)。
+> `hexo-generator-category` 与本主题「子页」设计冲突，必须移除；`hexo-generator-archive` 用于生成 `/archives/` 归档页，请勿卸载（缺失时执行 `npm install hexo-generator-archive`）。完整步骤（含 Git 安装方式）见[安装](#安装)。
 
 ## 演示站
 
@@ -73,7 +74,9 @@ hexo clean && hexo s
 
 ### 前置条件
 
-[Node.js (>=16)](https://nodejs.org/)、[Git](https://git-scm.com/)、[Hexo](https://hexo.io/) 与一个可用的 Hexo 博客。不熟悉 Hexo 请先阅读 [Hexo 文档](https://hexo.io/zh-cn/docs/)。
+[Node.js (>=20.19)](https://nodejs.org/)、[Git](https://git-scm.com/)、[Hexo 8+](https://hexo.io/) 与一个可用的 Hexo 博客。不熟悉 Hexo 请先阅读 [Hexo 文档](https://hexo.io/zh-cn/docs/)。
+
+> 主题已内置 Nunjucks 渲染器注册（含 `extends` / `include` 相对路径解析），无需额外安装 `hexo-renderer-nunjucks`。
 
 ### 方式一：npm 安装（推荐）
 
@@ -90,10 +93,11 @@ hexo clean && hexo s
     theme: tranquility
     ```
 
-3. 移除冲突依赖（与本主题「子页」设计冲突，npm 无法自动卸载别的包）：
+3. 移除冲突依赖（`hexo-generator-category` 与本主题「子页」设计冲突，npm 无法自动卸载别的包）；归档页依赖 `hexo-generator-archive`，请保留：
 
     ```bash
-    npm uninstall hexo-generator-category hexo-generator-archive
+    npm uninstall hexo-generator-category
+    npm install hexo-generator-archive
     ```
 
 4. 主题配置：在博客根目录新建 `_config.tranquility.yml`，**只需写需要修改的项**，其余走包内默认值（Hexo 深合并覆盖）。配置项说明见[文档站](https://docs.qwrcb.top)，或阅读包内 `node_modules/hexo-theme-tranquility/_config.yml` 注释。
@@ -114,9 +118,11 @@ hexo clean && hexo s
 3. 移除冲突依赖并安装必要依赖：
 
     ```bash
-    npm uninstall hexo-generator-category hexo-generator-archive
-    npm install hexo-pagination moment opentype.js nunjucks hexo-renderer-nunjucks hexo-renderer-stylus
+    npm uninstall hexo-generator-category
+    npm install hexo-pagination hexo-renderer-stylus nunjucks opentype.js wawoff2 hexo-generator-archive
     ```
+
+    `hexo-generator-archive` 用于生成 `/archives/` 归档页；其余为主题运行时依赖（`hexo init` 已自带归档生成器时可跳过）。
 
 4. 将 `themes/tranquility/_config-template.yml` 复制到博客根目录并重命名为 `_config.tranquility.yml`，按需修改。
 

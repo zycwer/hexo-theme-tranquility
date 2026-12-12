@@ -1,0 +1,99 @@
+@import '../_variables';
+
+/* ===== 项目展示（projects.enable 控制） ===== */
+.projects {
+  max-width: 900px;
+  margin: 100px auto;
+  // 屏幕安全边距：窄屏不贴边，兼容刘海屏/手势操作栏（env 安全区）
+  box-sizing: border-box;
+  padding-left: unquote('max(24px, env(safe-area-inset-left))');
+  padding-right: unquote('max(24px, env(safe-area-inset-right))');
+}
+
+.projects__title {
+  text-align: center;
+  font-size: 36px;
+  font-weight: bold;
+  font-family: sourceHanSerif;
+  margin-bottom: 30px;
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--c-bg-card);
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 2px var(--c-shadow);
+  transition: box-shadow 200ms ease-out, transform 200ms ease-out;
+
+  &:hover {
+    box-shadow: 0 4px 12px var(--c-shadow);
+    transform: translateY(-2px);
+  }
+}
+
+.project-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.project-card__name {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--c-text-heading);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--c-accent-hover);
+  }
+}
+
+.project-card__repo {
+  flex: 0 0 auto;
+  margin-left: 10px;
+  color: var(--c-text-muted);
+  text-decoration: none;
+  font-size: 16px;
+
+  &:hover {
+    color: var(--c-accent-hover);
+  }
+}
+
+.project-card__desc {
+  flex: 1;
+  margin: 10px 0;
+  font-size: $font-size-small;
+  line-height: 1.8;
+  color: var(--c-text-soft);
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-card__tag {
+  font-size: $font-size-smallest;
+  color: var(--c-text-soft);
+  background: var(--c-bg-muted);
+  border: 1px solid var(--c-border);
+  border-radius: 3px;
+  padding: 1px 8px;
+}
+
+@media screen and (max-width: 415px) {
+  .projects {
+    margin: 60px auto;
+  }
+}

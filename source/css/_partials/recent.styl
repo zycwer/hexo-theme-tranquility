@@ -1,0 +1,178 @@
+@import '../_variables';
+
+/* ===== 首页最近更新卡片（recent_updates.enable 控制） ===== */
+.recent-updates {
+  max-width: 900px;
+  margin: 200px auto;
+  // 屏幕安全边距：窄屏不贴边，兼容刘海屏/手势操作栏（env 安全区）
+  box-sizing: border-box;
+  padding-left: unquote('max(24px, env(safe-area-inset-left))');
+  padding-right: unquote('max(24px, env(safe-area-inset-right))');
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  &__title {
+    font-size: 36px;
+    font-weight: bold;
+    font-family: sourceHanSerif;
+  }
+
+  &__rss {
+    margin-left: 14px;
+    font-size: 14px;
+    color: var(--c-text);
+    background: $gainsboro;
+    border-radius: 3px;
+    padding: 2px 8px;
+    text-decoration: none;
+    transition: background 200ms ease;
+
+    &:hover {
+      background: var(--c-accent-soft);
+    }
+  }
+
+  &__viewport {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__track {
+    position: relative;
+    flex: 1;
+    // 允许窄屏收缩（flex 项默认 min-width:auto 会把两侧箭头挤出屏幕）
+    min-width: 0;
+    min-height: 160px;
+    margin: 0 10px;
+  }
+
+  &__arrow {
+    cursor: pointer;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: $whitesmoke;
+    color: $text-color;
+    font-size: 22px;
+    line-height: 1;
+    transition: background 200ms ease;
+
+    &:hover {
+      background: $gainsboro;
+    }
+  }
+
+  &__dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $whitesmoke;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: background 200ms ease;
+
+    &.is-active {
+      background: $gainsboro;
+    }
+  }
+}
+
+.recent-card {
+  display: none;
+  max-width: 600px;
+  // 允许窄屏收缩；外部 RSS 文本不可控（可能含长串无空格字符），
+  // anywhere 使超长词也可断行，避免把卡片/箭头撑出屏幕
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 0 auto;
+  padding: 24px 28px;
+  background: var(--c-bg-card);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  box-shadow: 0 2px 12px var(--c-shadow);
+  text-align: center;
+  // 最近更新内容（日期/标题/摘要）统一使用宋体，与主题标题字面一致；
+  // 外部 RSS 字符不受子集字体覆盖，直接使用单一系统宋体字面，
+  // 避免同一文本内两种宋体交错
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+
+  &.is-active {
+    display: block;
+    animation: fadeIn 300ms ease;
+  }
+
+  &__date {
+    font-size: 13px;
+    color: $gainsboro;
+    margin-bottom: 10px;
+  }
+
+  &__title {
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
+    // 标题来自外部 RSS，内容不可控；sourceHanSerif 是从主题配置文本提取的子字体，
+    // 无法覆盖外部字符。若以 sourceHanSerif 为主字体，未覆盖字符会 fallback 到另一
+    // 种系统宋体，导致同一标题内两种宋体字面交错。故直接使用单一系统宋体字面，
+    // 保证整段标题字形统一。
+    font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+    color: var(--c-text-heading);
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: color 200ms ease;
+
+    &:hover {
+      color: var(--c-accent-soft);
+    }
+  }
+
+  &__excerpt {
+    font-size: 15px;
+    line-height: 1.8em;
+    color: var(--c-text-soft);
+    margin: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 415px) {
+  // 窄屏轮播：缩小箭头与轨道边距，给卡片让出宽度
+  .recent-updates__arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  .recent-updates__track {
+    margin: 0 6px;
+  }
+
+  .recent-card {
+    padding: 18px 16px;
+  }
+}

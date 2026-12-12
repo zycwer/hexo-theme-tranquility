@@ -46,17 +46,21 @@
 
         var titleWrap = document.createElement('div');
         titleWrap.className = 'line-title';
-        var icon = document.createElement('img');
-        icon.className = 'text-icon';
-        icon.width = 20;
-        icon.height = 20;
-        icon.src = d.icon;
-        icon.alt = '';
+        // icon 缺省时不插入 img，避免 src 为空触发一次无效请求
+        var icon = null;
+        if (d.icon) {
+          icon = document.createElement('img');
+          icon.className = 'text-icon';
+          icon.width = 20;
+          icon.height = 20;
+          icon.src = d.icon;
+          icon.alt = '';
+        }
         var link = document.createElement('a');
         link.className = 'timeline-post';
         link.href = d.path;
         link.textContent = d.title;
-        titleWrap.appendChild(icon);
+        if (icon) titleWrap.appendChild(icon);
         titleWrap.appendChild(link);
 
         item.appendChild(dateWrap);
