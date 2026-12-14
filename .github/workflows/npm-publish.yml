@@ -1,4 +1,5 @@
-# 打 tag（v*）时自动发布到 npm，与 GitHub Release 流程联动
+# 打 tag（v*）时通过 npm Trusted Publishing（OIDC）发布
+# 无需在仓库保存 NPM_TOKEN：GitHub Actions 用短时 OIDC 令牌向 npm 认证
 name: Publish to npm
 
 on:
@@ -7,11 +8,13 @@ on:
       - 'v*'
   workflow_dispatch: # 允许手动触发
 
+permissions:
+  contents: read
+  id-token: write # OIDC 信任发布必需
+
 jobs:
   publish:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -19,13 +22,17 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
+
+      # Trusted Publishing 需要 npm CLI >= 11.5.1
+      - name: Ensure npm CLI supports trusted publishing
+        run: |
+          npm install -g npm@11 --no-audit --no-fund
+          npm --version
 
       - name: Verify package contents
         run: npm pack --dry-run
 
       - name: Publish to npm
         run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
