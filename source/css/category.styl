@@ -66,15 +66,15 @@
   box-sizing: border-box;
 }
 
-.post-card {
+.post-card,
+.post-card--sticky {
   display: block;
   margin: 60px 0;
   padding: 20px;
+}
 
-  &--sticky {
-    @extend .post-card;
-    background: $white-blue-lightest;
-  }
+.post-card--sticky {
+  background: $white-blue-lightest;
 }
 
 .post-list {

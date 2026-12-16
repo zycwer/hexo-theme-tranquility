@@ -169,7 +169,11 @@ for item in hexo-config('timeline.items') {
 .about-photo {
   width: 100%;
   aspect-ratio: unquote('2 / 3');
-  background: url('') center center / cover no-repeat;
+  // 不写 background-image：图片由模板内联 style 指定，
+  // 空 url('') 会被浏览器解析为当前页面地址，产生一次无意义请求
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
   margin: 0;
   transition: box-shadow 200ms ease-out, transform 200ms ease-out;
 
@@ -181,6 +185,7 @@ for item in hexo-config('timeline.items') {
 
 .about-text {
   max-width: 560px;
+  text-align: center;
   // 子字体只包含配置文件中的字符，未覆盖的字需回退到系统宋体，
   // 否则会掉到浏览器默认黑体，造成同一区块内宋黑混杂
   font-family: sourceHanSerif, "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
@@ -475,7 +480,12 @@ for v, k in timeline_colors {
   text-decoration: none;
 }
 
-.timeline-item {
+// 显式列出公共选择器，避免 @extend 在嵌套 &-first/&-last 时生成
+// timeline-item--hidden-first 之类的无效组合选择器
+.timeline-item,
+.timeline-item-first,
+.timeline-item-last,
+.timeline-item--hidden {
   width: 100%;
   display: flex;
   padding: 20px 0;
@@ -486,29 +496,28 @@ for v, k in timeline_colors {
   transition: height 200ms ease-out, padding 200ms ease-out, transform 200ms ease-out, opacity 200ms ease-out;
   transition-delay: 200ms;
   height: 80px;
+}
 
-  &-first, &-last {
-    @extend .timeline-item;
-    height: auto;
-    padding: 0;
-    justify-content: center;
+.timeline-item-first,
+.timeline-item-last {
+  height: auto;
+  padding: 0;
+  justify-content: center;
+}
+
+.timeline-item:nth-child(even) {
+  flex-direction: row-reverse;
+
+  .line-title {
+    justify-content: flex-end;
   }
 
-  &:nth-child(even) {
-    flex-direction: row-reverse;
-
-    .line-title {
-      justify-content: flex-end;
-    }
-
-    .line-date {
-      justify-content: flex-start;
-    }
+  .line-date {
+    justify-content: flex-start;
   }
 }
 
 .timeline-item--hidden {
-  @extend .timeline-item;
   height: 0;
   padding: 0;
   transform: rotateX(90deg);
