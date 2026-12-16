@@ -11,6 +11,11 @@ html {
   background: var(--c-bg);
 }
 
+// 表单控件默认使用浏览器 UI 字体（黑体），显式继承以保证全站字体统一
+button, input, optgroup, select, textarea {
+  font-family: inherit;
+}
+
 html, body {
   margin: 0;
   padding: 0;

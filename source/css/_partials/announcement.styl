@@ -22,7 +22,7 @@
 
 .announcement__content {
   line-height: 1.6;
-  font-family: sourceHanSerif;
+  font-family: $font-family-serif;
 }
 
 // "了解更多"链接：圆角描边 chip 按钮，与主题的标签/RSS 徽标同一设计语言
@@ -67,5 +67,21 @@
 @media screen and (max-width: 415px) {
   .announcement__inner {
     padding: 8px 40px 8px 16px;
+  }
+}
+
+// 固定导航下：公告下移让出导航高度，内容区不再重复留白，
+// 避免公告被固定导航遮挡（[hidden] 时不生效，关闭公告后恢复默认留白）
+.head--sticky + .announcement:not([hidden]) {
+  margin-top: 90px;
+}
+
+.head--sticky + .announcement:not([hidden]) ~ .body {
+  padding-top: 0;
+}
+
+@media screen and (max-width: 1023px) {
+  .head--sticky + .announcement:not([hidden]) {
+    margin-top: 60px;
   }
 }

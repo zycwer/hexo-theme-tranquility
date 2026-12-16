@@ -139,7 +139,7 @@ function buildOfflinePage(cfg, root) {
   body {
     margin: 0; min-height: 100vh; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 16px;
-    font-family: serif, sans-serif; background: ${bgColor}; color: #444;
+    font-family: Georgia, "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif; background: ${bgColor}; color: #444;
     text-align: center; padding: 24px;
   }
   h1 { font-size: 28px; margin: 0; font-weight: normal; }

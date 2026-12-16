@@ -65,14 +65,14 @@ for item in hexo-config('timeline.items') {
   font-size: 20px;
   font-weight: 400;
   margin: 10px 0;
-  font-family: sourceHanSerif;
+  font-family: $font-family-serif;
   letter-spacing: 0.2em;
 }
 
 // 开启一言后内容随机，sourceHanSerif 子字体无法覆盖，
 // 改用单一系统宋体字面，避免同一句中两种宋体字面交错
 .wall-description--hitokoto {
-  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  font-family: $font-family-base;
 }
 
 #heart-curve {
@@ -135,7 +135,7 @@ for item in hexo-config('timeline.items') {
 .poem {
   font-size: 18px;
   position: absolute;
-  font-family: sourceHanSerif;
+  font-family: $font-family-serif;
   left: 50%;
   top: calc(50% + 80px);
   opacity: 0.2;
@@ -186,9 +186,8 @@ for item in hexo-config('timeline.items') {
 .about-text {
   max-width: 560px;
   text-align: center;
-  // 子字体只包含配置文件中的字符，未覆盖的字需回退到系统宋体，
-  // 否则会掉到浏览器默认黑体，造成同一区块内宋黑混杂
-  font-family: sourceHanSerif, "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  // 全站宋体栈：子集字体优先，未覆盖的字回退系统宋体，避免混入黑体
+  font-family: $font-family-serif;
 }
 
 .about-title {
@@ -266,6 +265,24 @@ for item in hexo-config('timeline.items') {
 }
 
 @media (max-width: 767px) {
+  // 宋体标题字面更宽，收紧首屏字号避免长标题溢出屏幕
+  .wall-title {
+    font-size: 40px;
+  }
+
+  .wall-subtitle {
+    font-size: 24px;
+  }
+
+  .wall-main {
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+
+  .wall-description {
+    font-size: 17px;
+  }
+
   .about {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 36px;
@@ -570,7 +587,7 @@ for v, k in timeline_colors {
     text-align: center;
     font-size: 40px;
     font-weight: bold;
-    font-family: sourceHanSerif;
+    font-family: $font-family-serif;
     margin-bottom: 40px;
   }
 

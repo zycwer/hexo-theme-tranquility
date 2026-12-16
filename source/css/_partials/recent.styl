@@ -19,7 +19,7 @@
   &__title {
     font-size: 36px;
     font-weight: bold;
-    font-family: sourceHanSerif;
+    font-family: $font-family-serif;
   }
 
   &__rss {
@@ -106,9 +106,8 @@
   box-shadow: 0 2px 12px var(--c-shadow);
   text-align: center;
   // 最近更新内容（日期/标题/摘要）统一使用宋体，与主题标题字面一致；
-  // 外部 RSS 字符不受子集字体覆盖，直接使用单一系统宋体字面，
-  // 避免同一文本内两种宋体交错
-  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  // 外部 RSS 字符不受子集字体覆盖，使用系统宋体栈，避免同一文本内两种宋体交错
+  font-family: $font-family-base;
 
   &.is-active {
     display: block;
@@ -129,7 +128,7 @@
     // 无法覆盖外部字符。若以 sourceHanSerif 为主字体，未覆盖字符会 fallback 到另一
     // 种系统宋体，导致同一标题内两种宋体字面交错。故直接使用单一系统宋体字面，
     // 保证整段标题字形统一。
-    font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+    font-family: $font-family-base;
     color: var(--c-text-heading);
     text-decoration: none;
     margin-bottom: 12px;
