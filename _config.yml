@@ -228,8 +228,8 @@ zh_font:
     - normal
     - bold
 
-# 楷体点缀字体（霞鹜文楷）：首屏诗句与文章引用使用楷体，与正文宋体形成节奏对比
-# webfont=true 时仅首页异步加载霞鹜文楷样式表（unicode-range 按需下载字形）；
+# 楷体点缀字体（霞鹜文楷）：首屏诗句、文章引用与小字使用楷体，与正文宋体形成节奏对比
+# webfont=true 时全站异步加载霞鹜文楷样式表（unicode-range 按需下载字形）；
 # false 则只使用访客系统楷体（Kaiti SC / KaiTi / AR PL UKai），不产生外部请求
 kai_font:
   enable: true
