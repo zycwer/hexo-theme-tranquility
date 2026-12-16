@@ -226,6 +226,14 @@ zh_font:
     - normal
     - bold
 
+# 楷体点缀字体（霞鹜文楷）：首屏诗句与文章引用使用楷体，与正文宋体形成节奏对比
+# webfont=true 时仅首页异步加载霞鹜文楷样式表（unicode-range 按需下载字形）；
+# false 则只使用访客系统楷体（Kaiti SC / KaiTi / AR PL UKai），不产生外部请求
+kai_font:
+  enable: true
+  webfont: true
+  css_url:
+
 # 安全策略：CSP（内容安全策略）+ Referrer-Policy + Permissions-Policy
 # 来源白名单按已开启的功能（评论/统计/一言/CDN）自动收集
 security:

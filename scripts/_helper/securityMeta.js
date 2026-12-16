@@ -25,7 +25,8 @@ module.exports = hexo => {
       (theme.mermaid && theme.mermaid.enable) ||
       theme.mathjax ||
       (theme.algolia && theme.algolia.enable) ||
-      (theme.music && theme.music.enable)
+      (theme.music && theme.music.enable) ||
+      (theme.kai_font && theme.kai_font.enable && theme.kai_font.webfont)
     );
     if (usesCdn) {
       const cdnOrigin = origin(theme.cdn || 'https://registry.npmmirror.com');

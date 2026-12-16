@@ -12,8 +12,8 @@
       {{ securityMeta() | safe }}
     {% endif %}
     {% set cdn = theme.cdn or 'https://registry.npmmirror.com' %}
-    {# 仅在启用依赖 CDN 的功能（Mermaid / MathJax / DocSearch / APlayer）时预连接 #}
-    {% set usesCdn = (theme.mermaid and theme.mermaid.enable) or theme.mathjax or (theme.algolia and theme.algolia.enable) or (theme.music and theme.music.enable) %}
+    {# 仅在启用依赖 CDN 的功能（Mermaid / MathJax / DocSearch / APlayer / 霞鹜文楷）时预连接 #}
+    {% set usesCdn = (theme.mermaid and theme.mermaid.enable) or theme.mathjax or (theme.algolia and theme.algolia.enable) or (theme.music and theme.music.enable) or (is_home() and theme.kai_font and theme.kai_font.enable and theme.kai_font.webfont) %}
     {% if usesCdn %}
       <link rel="preconnect" href="{{ cdn | replace('/npm', '') }}" crossorigin/>
     {% endif %}
@@ -132,6 +132,14 @@
     </script>
     {% if theme.zh_font.enable %}
       {% include('./components/font.njk') %}
+    {% endif %}
+    {# 霞鹜文楷：仅首页加载（首屏诗句用楷体），异步加载避免阻塞渲染；失败时回退系统楷体 #}
+    {% if is_home() and theme.kai_font and theme.kai_font.enable and theme.kai_font.webfont %}
+      {% set kaiCss = theme.kai_font.css_url or vendorUrl(cdn, 'lxgw-wenkai-webfont', '1.7.0', 'lxgwwenkai-regular.css', 'lxgwwenkai-regular.css') %}
+      <link rel="stylesheet"
+            href="{{ kaiCss | escape }}"
+            media="print"
+            onload="this.media='all'"/>
     {% endif %}
     <link rel="stylesheet"
           type="text/css"

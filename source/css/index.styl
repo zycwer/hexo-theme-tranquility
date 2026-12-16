@@ -65,14 +65,14 @@ for item in hexo-config('timeline.items') {
   font-size: 20px;
   font-weight: 400;
   margin: 10px 0;
-  font-family: $font-family-serif;
+  // 首屏诗句用楷体点缀，与正文宋体形成节奏对比
+  font-family: $font-family-kai;
   letter-spacing: 0.2em;
 }
 
-// 开启一言后内容随机，sourceHanSerif 子字体无法覆盖，
-// 改用单一系统宋体字面，避免同一句中两种宋体字面交错
+// 开启一言后内容随机，子集字体无法覆盖，统一使用楷体栈
 .wall-description--hitokoto {
-  font-family: $font-family-base;
+  font-family: $font-family-kai;
 }
 
 #heart-curve {
@@ -135,7 +135,7 @@ for item in hexo-config('timeline.items') {
 .poem {
   font-size: 18px;
   position: absolute;
-  font-family: $font-family-serif;
+  font-family: $font-family-kai;
   left: 50%;
   top: calc(50% + 80px);
   opacity: 0.2;
