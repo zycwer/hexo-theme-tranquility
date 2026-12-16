@@ -181,12 +181,15 @@ for item in hexo-config('timeline.items') {
 
 .about-text {
   max-width: 560px;
-  font-family: sourceHanSerif;
+  // 子字体只包含配置文件中的字符，未覆盖的字需回退到系统宋体，
+  // 否则会掉到浏览器默认黑体，造成同一区块内宋黑混杂
+  font-family: sourceHanSerif, "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
 }
 
 .about-title {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   margin: 0 0 34px;
   font-size: 44px;
@@ -206,22 +209,8 @@ for item in hexo-config('timeline.items') {
   }
 }
 
-.about-source {
-  margin-top: 14px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--c-text-muted);
-}
-
-.about-divider {
-  width: 36px;
-  height: 2px;
-  margin: 28px 0 22px;
-  background: var(--c-accent);
-}
-
-.about-desc,
 .about-text-p {
+  padding: 0;
   font-size: 18px;
   font-weight: normal;
   line-height: 2;
@@ -233,8 +222,17 @@ for item in hexo-config('timeline.items') {
   }
 }
 
-.about-text-p {
-  padding: 0;
+.about-desc {
+  margin-top: 28px;
+  font-size: 15px;
+  font-weight: normal;
+  line-height: 1.9;
+  letter-spacing: 0;
+  color: var(--c-text-muted);
+
+  p {
+    margin: 0;
+  }
 }
 
 @media (max-width: 1023px) {
@@ -253,9 +251,12 @@ for item in hexo-config('timeline.items') {
     font-size: 28px;
   }
 
-  .about-desc,
   .about-text-p {
     font-size: 17px;
+  }
+
+  .about-desc {
+    font-size: 14px;
   }
 }
 
@@ -286,19 +287,14 @@ for item in hexo-config('timeline.items') {
     line-height: 1.8;
   }
 
-  .about-source {
-    margin-top: 10px;
-    font-size: 14px;
-  }
-
-  .about-divider {
-    margin: 22px 0 18px;
-  }
-
-  .about-desc,
   .about-text-p {
     font-size: 16px;
     line-height: 1.95;
+  }
+
+  .about-desc {
+    margin-top: 20px;
+    font-size: 14px;
   }
 }
 

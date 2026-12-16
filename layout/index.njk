@@ -44,37 +44,31 @@
           <div class="matts">{{ word | escape }}</div>
         {% endfor %}
       </div>
-      <div class="about-detail">
-        {% if theme.index.about.quote %}
-          <div class="about-quote">
-            {% for line in theme.index.about.quote %}
+      {% if theme.index.about.quote %}
+        <div class="about-quote">
+          {% for line in theme.index.about.quote %}
+            {% if line %}<p>{{ line | escape }}</p>{% endif %}
+          {% endfor %}
+        </div>
+        {% if theme.index.about.description %}
+          <div class="about-desc">
+            {% for line in theme.index.about.description %}
               {% if line %}<p>{{ line | escape }}</p>{% endif %}
             {% endfor %}
           </div>
-          {% if theme.index.about.source %}
-            <div class="about-source">—— {{ theme.index.about.source | escape }}</div>
-          {% endif %}
-          {% if theme.index.about.description %}
-            <div class="about-divider" aria-hidden="true"></div>
-            <div class="about-desc">
-              {% for line in theme.index.about.description %}
-                {% if line %}<p>{{ line | escape }}</p>{% endif %}
-              {% endfor %}
-            </div>
-          {% endif %}
-        {% else %}
-          <div class="about-text-p">
-            {% for line in theme.index.about.text %}
-              {% if not line %}
-                <br/>
-              {% else %}
-                {{ line | escape }}
-                <br/>
-              {% endif %}
-            {% endfor %}
-          </div>
         {% endif %}
-      </div>
+      {% else %}
+        <div class="about-text-p">
+          {% for line in theme.index.about.text %}
+            {% if not line %}
+              <br/>
+            {% else %}
+              {{ line | escape }}
+              <br/>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
   </div>
   {% if theme.projects and theme.projects.enable and theme.projects.items %}

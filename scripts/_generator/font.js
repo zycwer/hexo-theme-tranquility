@@ -185,6 +185,8 @@ function getSubText(hexo) {
     ...((c.subpage && c.subpage.pages) || []).map(p => p.description),
     ...((hexo.locals.get('tags') || []).map(tag => tag.name)),
     ...((idx.about && idx.about.text) || []),
+    ...((idx.about && idx.about.quote) || []),
+    ...((idx.about && idx.about.description) || []),
     ...(idx.poem || []),
     ...((c.reward && c.reward.text) || []),
     ...((c.foot && c.foot.title) || []),
