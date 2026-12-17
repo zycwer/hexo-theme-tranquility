@@ -139,6 +139,7 @@
       <link rel="stylesheet"
             href="{{ kaiCss | escape }}"
             media="print"
+            fetchpriority="low"
             onload="this.media='all'"/>
     {% endif %}
     <link rel="stylesheet"
@@ -194,7 +195,7 @@
         <a href='{{ url_for("/") }}' class="nav-logo">
           <img alt="{{ config.title | escape }}" height="60" width="60" src="{{ url_for(theme.logo) }}"/>
         </a>
-        <input id="navBtn" type="checkbox"/>
+        <input id="navBtn" type="checkbox" aria-label="打开或关闭导航菜单"/>
         <div class="nav-right">
           {% if theme.algolia and theme.algolia.enable %}
             <div class="search-outer" id="algolia-search"></div>

@@ -23,8 +23,8 @@ timeline: article
 | PWA | 已开启 | 可安装到主屏幕，离线可访问 |
 | CSP 安全策略 | 已开启 | 查看本页源码可见 meta CSP |
 | 资源指纹 | 已开启 | 所有静态资源带 `?v=` 内容哈希 |
-| Mermaid 图表 | 已开启 | 见[图表演示](/posts/mermaid-diagram/)一文 |
-| MathJax 公式 | 已开启 | 见[公式演示](/posts/mathjax-formula/)一文 |
+| Mermaid 图表 | 已开启 | 见[图表演示](../mermaid-diagram/)一文 |
+| MathJax 公式 | 已开启 | 见[公式演示](../mathjax-formula/)一文 |
 | 相关文章 | 已开启 | 文末推荐 |
 | 赞赏 | 已开启 | 文末「喜欢作者」 |
 
@@ -33,7 +33,7 @@ timeline: article
 - 首页向下滑动：项目、技能、时间线、最近更新等区块
 - 点击右上角搜索图标体验本地搜索
 - 切换深色模式，观察全站配色与一言、评论区联动
-- 阅读 [Markdown 基础排版](/posts/markdown-syntax/) 查看排版细节
+- 阅读 [Markdown 基础排版](../markdown-syntax/) 查看排版细节
 
 ```text
 npm install hexo-theme-tranquility

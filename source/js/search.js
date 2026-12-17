@@ -26,6 +26,8 @@
     document.body.style.overflow = ''
     searchIpt.value = ''
     searchStatus = 0
+    // 键盘用户关闭弹窗后把焦点还给搜索入口
+    if (searchBtn) searchBtn.focus()
   }
 
   function searchInitialize(url) {
@@ -90,9 +92,17 @@
       if (e.key === 'Escape') closeSearchDialog()
     })
 
-    searchClearBtn.addEventListener('click', () => {
+    function clearInput() {
       searchIpt.value = ''
       clearResult()
+    }
+
+    searchClearBtn.addEventListener('click', clearInput)
+    searchClearBtn.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        clearInput()
+      }
     })
 
     searchBtn.addEventListener('click', () => {

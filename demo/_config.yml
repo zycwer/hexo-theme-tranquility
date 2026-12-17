@@ -122,11 +122,11 @@ theme_config:
       - name: SoundHelix Song 1
         artist: T. Schürger
         url: https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3
-        cover: /images/about.jpg
+        cover: /hexo-theme-tranquility/images/about.jpg
       - name: SoundHelix Song 2
         artist: T. Schürger
         url: https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3
-        cover: /images/about.jpg
+        cover: /hexo-theme-tranquility/images/about.jpg
 
   favicon:
     small: /images/favicon-16x16.png

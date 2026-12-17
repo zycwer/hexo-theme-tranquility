@@ -11,7 +11,7 @@ toc: true
 
 ## 文本样式
 
-**粗体**、*斜体*、~~删除线~~、`行内代码`，以及[站内链接](/posts/hello-tranquility/)与[外部链接](https://hexo.io)。
+**粗体**、*斜体*、~~删除线~~、`行内代码`，以及[站内链接](../hello-tranquility/)与[外部链接](https://hexo.io)。
 
 ## 引用
 
